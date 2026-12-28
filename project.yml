@@ -1,0 +1,115 @@
+name: Tempo
+options:
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+packages:
+  TempoModules:
+    path: Packages
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    SWIFT_STRICT_CONCURRENCY: complete
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: 1.0
+    GENERATE_INFOPLIST_FILE: YES
+    SWIFT_EMIT_LOC_STRINGS: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targetTemplates:
+  App:
+    type: application
+    sources: [Apps/Common, Apps/Shared]
+    dependencies:
+      - package: TempoModules
+        products: [ChessCore, PuzzleKit, MateKit, ProgressKit, SyncKit, DesignSystem]
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: Tempo
+        CODE_SIGN_ENTITLEMENTS: Apps/Tempo.entitlements
+  Widget:
+    type: app-extension
+    sources: [Apps/Common, Apps/Widgets]
+    settings:
+      base:
+        INFOPLIST_FILE: Apps/Widget.plist
+        CODE_SIGN_ENTITLEMENTS: Apps/Tempo.entitlements
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+targets:
+  Tempo:
+    templates: [App]
+    platform: iOS
+    sources: [Apps/TempoIOS]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.tempo.tactics
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_FILE: Apps/Phone.plist
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+    dependencies:
+      - target: TempoIOSWidgets
+      - target: TempoWatch
+        embed: true
+  TempoWatch:
+    templates: [App]
+    platform: watchOS
+    sources: [Apps/TempoWatch]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.tempo.tactics.watchkitapp
+        INFOPLIST_FILE: Apps/Watch.plist
+        SKIP_INSTALL: YES
+    dependencies:
+      - target: TempoWatchWidgets
+  TempoIOSWidgets:
+    templates: [Widget]
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.tempo.tactics.widgets
+        TARGETED_DEVICE_FAMILY: "1"
+  TempoWatchWidgets:
+    templates: [Widget]
+    platform: watchOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.tempo.tactics.watchkitapp.widgets
+  TempoUITests:
+    platform: iOS
+    type: bundle.ui-testing
+    sources: [Tests/TempoUITests.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.tempo.tactics.uitests
+        TEST_TARGET_NAME: Tempo
+    dependencies:
+      - target: Tempo
+  WatchUITests:
+    platform: watchOS
+    type: bundle.ui-testing
+    sources: [Tests/Watch]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.tempo.tactics.watchuitests
+        TEST_TARGET_NAME: TempoWatch
+    dependencies:
+      - target: TempoWatch
+schemes:
+  Tempo:
+    build:
+      targets:
+        Tempo: all
+    test:
+      targets: [TempoUITests]
+  TempoWatch:
+    build:
+      targets:
+        TempoWatch: all
+    test:
+      targets: [WatchUITests]

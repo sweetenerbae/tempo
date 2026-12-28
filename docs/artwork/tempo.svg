@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="376" viewBox="0 0 1280 376" role="img" aria-labelledby="title desc">
+  <title id="title">Tempo · Chess tactics on your wrist</title>
+  <desc id="desc">The ivory Tempo knight inside a mint training ring, surrounded by the minute marks of a watch.</desc>
+  <defs>
+    <linearGradient id="forest" x1="0" x2="1" y1=".5" y2=".3">
+      <stop stop-color="#0d211d"/>
+      <stop offset="1" stop-color="#174d39"/>
+    </linearGradient>
+    <radialGradient id="fade" cx=".8" cy=".5" r=".48">
+      <stop stop-color="white"/>
+      <stop offset="1"/>
+    </radialGradient>
+    <mask id="vignette"><rect width="1280" height="376" fill="url(#fade)"/></mask>
+    <pattern id="board" width="128" height="128" x="30" y="-4" patternUnits="userSpaceOnUse">
+      <path d="M0 0h64v64H0zM64 64h64v64H64z" fill="#b9f4b4" opacity=".09"/>
+    </pattern>
+    <g id="hour" fill="none" stroke="#a8e8bd" stroke-linecap="round">
+      <path d="M0-154v12" stroke-width="3.5"/>
+      <g opacity=".6" stroke-width="2">
+        <path d="M0-154v5" transform="rotate(6)"/>
+        <path d="M0-154v5" transform="rotate(12)"/>
+        <path d="M0-154v5" transform="rotate(18)"/>
+        <path d="M0-154v5" transform="rotate(24)"/>
+      </g>
+    </g>
+    <g id="quarter">
+      <use xlink:href="#hour"/>
+      <use xlink:href="#hour" transform="rotate(30)"/>
+      <use xlink:href="#hour" transform="rotate(60)"/>
+    </g>
+  </defs>
+  <rect width="1280" height="376" rx="28" fill="url(#forest)"/>
+  <rect width="1280" height="376" rx="28" fill="url(#board)" mask="url(#vignette)"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <text x="82" y="84" font-size="21" font-weight="bold" letter-spacing="4" fill="#9cdeb1">APPLE WATCH  +  IPHONE</text>
+    <text x="72" y="225" font-size="158" font-weight="bold" letter-spacing="-8" fill="#fffbed">Tempo</text>
+    <text x="80" y="310" font-size="44" letter-spacing="-1" fill="#e1efe4">Chess tactics on your wrist.</text>
+  </g>
+  <g transform="translate(990 188)">
+    <use xlink:href="#quarter"/>
+    <use xlink:href="#quarter" transform="rotate(90)"/>
+    <use xlink:href="#quarter" transform="rotate(180)"/>
+    <use xlink:href="#quarter" transform="rotate(270)"/>
+    <circle r="119" fill="#154535" stroke="#34664c" stroke-width="14"/>
+    <circle r="119" fill="none" stroke="#a5e8ae" stroke-width="14" stroke-dasharray="562 186" stroke-linecap="round" transform="rotate(-36)"/>
+    <circle cx="70" cy="-96" r="6" fill="#f3cf77"/>
+    <g transform="scale(4.35) translate(-24 -24)" fill="#fffbed" stroke="#0d211d" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M11 36 15 30 22 25 24 20 13 26 8 23 10 18 18 10 17 5 23 8 30 5 29 10C39 14 40 26 37 36Z"/>
+      <path d="M28 17 29 24 24 30" fill="none"/>
+      <circle cx="18.5" cy="15" r="1.8" stroke="none" fill="#0d211d"/>
+      <rect x="8" y="35" width="32" height="6.5" rx="2"/>
+    </g>
+  </g>
+</svg>

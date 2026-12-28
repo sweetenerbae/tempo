@@ -1,0 +1,2212 @@
+[
+  {
+    "clue" : {
+      "english" : "Follow the open e-file.",
+      "russian" : "Посмотрите на открытую вертикаль e."
+    },
+    "difficulty" : "easy",
+    "fen" : "6k1/pp3ppp/1rp5/8/2qP4/3B4/PPQ2PPP/4R1K1 w - - 0 1",
+    "id" : "tempo-001",
+    "lesson" : {
+      "english" : "The rook cuts across the back rank. Three pawns seal the exits.",
+      "russian" : "Ладья бьёт по последней горизонтали. Три пешки закрывают выходы."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "e1e8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Find a knight jump that attacks two major targets.",
+      "russian" : "Найдите ход коня с нападением на две важные цели."
+    },
+    "difficulty" : "medium",
+    "fen" : "3q2rk/6pp/7N/8/8/8/8/K7 w - - 0 1",
+    "id" : "tempo-002",
+    "lesson" : {
+      "english" : "The knight attacks the king and queen. The trapped king cannot escape.",
+      "russian" : "Конь нападает на короля и ферзя. У короля нет выхода."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "fork",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "h6f7"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Trace the rook’s line to the black king.",
+      "russian" : "Проследите линию ладьи до чёрного короля."
+    },
+    "difficulty" : "medium",
+    "fen" : "4kr2/4qp2/2K5/8/8/8/3Q4/4R3 w - - 0 1",
+    "id" : "tempo-003",
+    "lesson" : {
+      "english" : "The queen on e7 is pinned. Capturing on d7 would expose the king to the rook.",
+      "russian" : "Ферзь e7 связан. Взятие на d7 открыло бы короля для удара ладьи."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "pin",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "d2d7"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Line up the king and the queen.",
+      "russian" : "Поставьте короля и ферзя на одну линию удара."
+    },
+    "difficulty" : "hard",
+    "fen" : "3qbr2/1K1k1p2/1B2r3/1N6/8/1Q6/8/8 w - - 0 1",
+    "id" : "tempo-004",
+    "lesson" : {
+      "english" : "After Ke7 the bishop or queen can capture on d8. If the rook blocks on d6, the queen takes it.",
+      "russian" : "После Ke7 на d8 может взять слон или ферзь. Если ладья закроется на d6, её берёт ферзь."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "skewer",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "d7e7",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "b6d8"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d5d8"
+              }
+            ]
+          },
+          {
+            "move" : "e6d6",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d5d6"
+              }
+            ]
+          }
+        ],
+        "move" : "b3d5"
+      },
+      {
+        "defenses" : [
+          {
+            "move" : "d7e7",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "b6d8"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d1d8"
+              }
+            ]
+          },
+          {
+            "move" : "e6d6",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d1d6"
+              }
+            ]
+          }
+        ],
+        "move" : "b3d1"
+      },
+      {
+        "defenses" : [
+          {
+            "move" : "d7e7",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "b6d8"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d3d8"
+              }
+            ]
+          },
+          {
+            "move" : "e6d6",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d3d6"
+              }
+            ]
+          }
+        ],
+        "move" : "b3d3"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Clear the rook’s line.",
+      "russian" : "Освободите линию ладьи."
+    },
+    "difficulty" : "medium",
+    "fen" : "R2N3k/1q4pp/8/8/8/8/8/6K1 w - - 0 1",
+    "id" : "tempo-005",
+    "lesson" : {
+      "english" : "Moving the knight uncovers the rook’s attack along the eighth rank.",
+      "russian" : "Ход коня открывает удар ладьи по восьмой горизонтали."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "discoveredAttack",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "d8b7"
+      },
+      {
+        "defenses" : [
+
+        ],
+        "move" : "d8f7"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Can you reach the first rank?",
+      "russian" : "Как попасть на первую горизонталь?"
+    },
+    "difficulty" : "easy",
+    "fen" : "4r1k1/pp3ppp/8/3b4/2P5/1P4Q1/P4PPP/6K1 b - - 0 1",
+    "id" : "tempo-006",
+    "lesson" : {
+      "english" : "A rook on the first rank traps the king behind its own pawns.",
+      "russian" : "Ладья на первой горизонтали запирает короля за его пешками."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "backRankMate",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "e8e1"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Look for two simultaneous checks.",
+      "russian" : "Ищите два одновременных шаха."
+    },
+    "difficulty" : "medium",
+    "fen" : "R2N3k/2r1r1pp/8/8/8/8/8/6K1 w - - 0 1",
+    "id" : "tempo-007",
+    "lesson" : {
+      "english" : "The knight gives check while uncovering the rook. Blocking one check leaves the other.",
+      "russian" : "Конь даёт шах и открывает линию ладьи. Закрыться от обоих шахов нельзя."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "doubleCheck",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "d8f7"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Draw the rook away from f7.",
+      "russian" : "Отвлеките ладью от защиты f7."
+    },
+    "difficulty" : "hard",
+    "fen" : "5r1k/6pp/7N/8/8/8/Q7/K7 w - - 0 1",
+    "id" : "tempo-008",
+    "lesson" : {
+      "english" : "The queen sacrifice diverts the rook to g8. A knight can now land on f7.",
+      "russian" : "Жертва ферзя отвлекает ладью на g8. Теперь конь может пойти на f7."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "deflection",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "f8g8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "h6f7"
+              }
+            ]
+          }
+        ],
+        "move" : "a2g8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Which rank has no defenders?",
+      "russian" : "На какой горизонтали нет защитников?"
+    },
+    "difficulty" : "easy",
+    "fen" : "7k/6pp/8/8/8/8/6PP/4R1K1 w - - 0 1",
+    "id" : "tempo-009",
+    "lesson" : {
+      "english" : "The pawns block both exits on the seventh rank.",
+      "russian" : "Пешки закрывают оба выхода на седьмую горизонталь."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "e1e8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Cut off the seventh rank.",
+      "russian" : "Перекройте седьмую горизонталь."
+    },
+    "difficulty" : "hard",
+    "fen" : "7k/8/4K3/8/8/8/8/1Q6 w - - 0 1",
+    "id" : "tempo-010",
+    "lesson" : {
+      "english" : "King and queen work together to close the net.",
+      "russian" : "Король и ферзь вместе создают матовую сеть."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 3,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn3",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "h8g8",
+            "wins" : [
+              {
+                "defenses" : [
+                  {
+                    "move" : "g8f8",
+                    "wins" : [
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "b7a8"
+                      },
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "b7b8"
+                      },
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "b7c8"
+                      },
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "b7f7"
+                      }
+                    ]
+                  },
+                  {
+                    "move" : "g8h8",
+                    "wins" : [
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "b7g7"
+                      }
+                    ]
+                  }
+                ],
+                "move" : "e6f6"
+              }
+            ]
+          }
+        ],
+        "move" : "b1b7"
+      },
+      {
+        "defenses" : [
+          {
+            "move" : "h8h7",
+            "wins" : [
+              {
+                "defenses" : [
+                  {
+                    "move" : "h7h6",
+                    "wins" : [
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "g1g6"
+                      },
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "g1h1"
+                      },
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "g1h2"
+                      }
+                    ]
+                  },
+                  {
+                    "move" : "h7h8",
+                    "wins" : [
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "g1g7"
+                      }
+                    ]
+                  }
+                ],
+                "move" : "e6f6"
+              },
+              {
+                "defenses" : [
+                  {
+                    "move" : "h7h6",
+                    "wins" : [
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "g1g6"
+                      }
+                    ]
+                  },
+                  {
+                    "move" : "h7h8",
+                    "wins" : [
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "g1g7"
+                      },
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "g1g8"
+                      },
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "g1h1"
+                      },
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "g1h2"
+                      }
+                    ]
+                  }
+                ],
+                "move" : "e6f7"
+              }
+            ]
+          }
+        ],
+        "move" : "b1g1"
+      },
+      {
+        "defenses" : [
+          {
+            "move" : "h8g8",
+            "wins" : [
+              {
+                "defenses" : [
+                  {
+                    "move" : "g8f8",
+                    "wins" : [
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "b7a8"
+                      },
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "b7b8"
+                      },
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "b7c8"
+                      },
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "b7f7"
+                      }
+                    ]
+                  },
+                  {
+                    "move" : "g8h8",
+                    "wins" : [
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "b7g7"
+                      }
+                    ]
+                  }
+                ],
+                "move" : "b1b7"
+              },
+              {
+                "defenses" : [
+                  {
+                    "move" : "g8f8",
+                    "wins" : [
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "g6f7"
+                      }
+                    ]
+                  },
+                  {
+                    "move" : "g8h8",
+                    "wins" : [
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "g6g7"
+                      }
+                    ]
+                  }
+                ],
+                "move" : "b1g6"
+              },
+              {
+                "defenses" : [
+                  {
+                    "move" : "g8f8",
+                    "wins" : [
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "h1a8"
+                      },
+                      {
+                        "defenses" : [
+
+                        ],
+                        "move" : "h1h8"
+                      }
+                    ]
+                  }
+                ],
+                "move" : "b1h1"
+              }
+            ]
+          }
+        ],
+        "move" : "e6f6"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Find the pawn attacked twice.",
+      "russian" : "Найдите пешку под двойным ударом."
+    },
+    "difficulty" : "easy",
+    "fen" : "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w - - 0 1",
+    "id" : "tempo-011",
+    "lesson" : {
+      "english" : "The queen reaches f7 with the support of the bishop on c4.",
+      "russian" : "Ферзь попадает на f7 при поддержке слона c4."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "h5f7"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Look for a diagonal to the white king.",
+      "russian" : "Ищите диагональ к белому королю."
+    },
+    "difficulty" : "easy",
+    "fen" : "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b - - 0 1",
+    "id" : "tempo-012",
+    "lesson" : {
+      "english" : "Moving the f- and g-pawns leaves the king exposed to a queen check.",
+      "russian" : "Пешки f и g ушли вперёд и открыли короля для шаха ферзём."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "d8h4"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Let one rook cover the exits.",
+      "russian" : "Пусть одна ладья отрежет пути отхода."
+    },
+    "difficulty" : "easy",
+    "fen" : "1k6/8/K7/8/3R4/8/2R5/8 w - - 0 1",
+    "id" : "tempo-013",
+    "lesson" : {
+      "english" : "The king and the c-rook watch the exits from the back rank.",
+      "russian" : "Король и ладья на вертикали c перекрывают выходы с последней горизонтали."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "d4d8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Check along the a-file.",
+      "russian" : "Дайте шах по вертикали a."
+    },
+    "difficulty" : "easy",
+    "fen" : "k7/2K5/8/8/8/8/8/7R w - - 0 1",
+    "id" : "tempo-014",
+    "lesson" : {
+      "english" : "The king seals b7 and b8, so the rook can finish from a distance.",
+      "russian" : "Король контролирует b7 и b8. Ладья ставит мат издалека."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "h1a1"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Send the rook to the first rank.",
+      "russian" : "Переведите ладью на первую горизонталь."
+    },
+    "difficulty" : "medium",
+    "fen" : "8/1p3kp1/8/2p5/1r6/2b5/6PP/7K b - - 0 1",
+    "id" : "tempo-015",
+    "lesson" : {
+      "english" : "A rook can attack every square along the first rank.",
+      "russian" : "Ладья контролирует все поля первой горизонтали."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "b4b1"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Which heavy piece has a clear path?",
+      "russian" : "У какой тяжёлой фигуры открыт путь?"
+    },
+    "difficulty" : "easy",
+    "fen" : "4r1k1/5ppp/8/3q4/N7/8/5PPP/6K1 b - - 0 1",
+    "id" : "tempo-016",
+    "lesson" : {
+      "english" : "Either heavy piece can reach the first rank and deliver mate.",
+      "russian" : "Обе тяжёлые фигуры могут поставить мат на первой горизонтали."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "d5d1"
+      },
+      {
+        "defenses" : [
+
+        ],
+        "move" : "e8e1"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "A small step can decide the game.",
+      "russian" : "Всего один шаг может решить партию."
+    },
+    "difficulty" : "medium",
+    "fen" : "7k/5K1p/6P1/8/8/8/8/8 w - - 0 1",
+    "id" : "tempo-017",
+    "lesson" : {
+      "english" : "The king guards the pawn and g8.",
+      "russian" : "Король защищает пешку и поле g8."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "g6g7"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Look for a knight check.",
+      "russian" : "Ищите шах конём."
+    },
+    "difficulty" : "hard",
+    "fen" : "3r2k1/8/8/5n2/8/8/2PPP3/2BKR3 b - - 0 1",
+    "id" : "tempo-018",
+    "lesson" : {
+      "english" : "The king is boxed in and the d-pawn is pinned.",
+      "russian" : "Король зажат, а пешка d2 связана."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "f5e3"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Choose a promotion that controls the entire rank.",
+      "russian" : "Выберите фигуру, которая бьёт по всей горизонтали."
+    },
+    "difficulty" : "medium",
+    "fen" : "6k1/P4ppp/8/1n6/8/5P2/1P4PP/7K w - - 0 1",
+    "id" : "tempo-019",
+    "lesson" : {
+      "english" : "Both queen and rook can check across the eighth rank.",
+      "russian" : "И ферзь, и ладья могут дать шах по восьмой горизонтали."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "a7a8q"
+      },
+      {
+        "defenses" : [
+
+        ],
+        "move" : "a7a8r"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "A pawn is one step away.",
+      "russian" : "Пешке остался один шаг."
+    },
+    "difficulty" : "medium",
+    "fen" : "5k2/6pp/8/1p6/3N4/8/PPP4p/1K6 b - - 0 1",
+    "id" : "tempo-020",
+    "lesson" : {
+      "english" : "Promoting to a queen or rook attacks the king along the first rank.",
+      "russian" : "Превращение в ферзя или ладью даёт шах по первой горизонтали."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "h2h1q"
+      },
+      {
+        "defenses" : [
+
+        ],
+        "move" : "h2h1r"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Check on the back rank.",
+      "russian" : "Дайте шах на последней горизонтали."
+    },
+    "difficulty" : "easy",
+    "fen" : "7k/6pp/8/8/2B5/8/PR6/2K5 w - - 0 1",
+    "id" : "tempo-021",
+    "lesson" : {
+      "english" : "The rook controls g8 and h8, and pawns obstruct the exits.",
+      "russian" : "Ладья бьёт по g8 и h8, а пешки занимают поля отхода."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "b2b8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Look for a rook check along the first rank.",
+      "russian" : "Пешка ушла с h2. Какая фигура контролирует это поле?"
+    },
+    "difficulty" : "medium",
+    "fen" : "1r4k1/6pp/8/2q5/8/5n1P/P5P1/7K b - - 0 1",
+    "id" : "tempo-022",
+    "lesson" : {
+      "english" : "The queen covers g1 and the knight controls h2.",
+      "russian" : "Ферзь контролирует g1, а конь бьёт по h2."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "b8b1"
+      },
+      {
+        "defenses" : [
+
+        ],
+        "move" : "c5c1"
+      },
+      {
+        "defenses" : [
+
+        ],
+        "move" : "c5g1"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Move the queen straight ahead.",
+      "russian" : "Пойдите ферзём прямо вперёд."
+    },
+    "difficulty" : "easy",
+    "fen" : "7k/6pp/5Q2/8/8/8/8/2K5 w - - 0 1",
+    "id" : "tempo-023",
+    "lesson" : {
+      "english" : "The queen controls the eighth rank and the pawns seal the seventh.",
+      "russian" : "Ферзь бьёт по восьмой горизонтали, а пешки закрывают седьмую."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "f6f8"
+      },
+      {
+        "defenses" : [
+
+        ],
+        "move" : "f6d8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Find a check the rook cannot answer.",
+      "russian" : "Ищите шах, на который не может ответить ладья."
+    },
+    "difficulty" : "medium",
+    "fen" : "6rk/6pp/8/4N3/6K1/8/8/8 w - - 0 1",
+    "id" : "tempo-024",
+    "lesson" : {
+      "english" : "A knight can jump past the defenders.",
+      "russian" : "Конь может перепрыгнуть через защитников."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 1,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn1",
+    "wins" : [
+      {
+        "defenses" : [
+
+        ],
+        "move" : "e5f7"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Give the king a supporting role.",
+      "russian" : "Пусть король поможет ладьям."
+    },
+    "difficulty" : "hard",
+    "fen" : "2k5/8/5K2/4R3/4p1p1/1R2PP2/8/8 w - - 0 1",
+    "id" : "tempo-025",
+    "lesson" : {
+      "english" : "The king covers d8 and d7. The rooks can take the b- and c-files.",
+      "russian" : "Король контролирует d8 и d7. Ладьи займут вертикали b и c."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "c8c7",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "e5c5"
+              }
+            ]
+          },
+          {
+            "move" : "e4f3",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "e5c5"
+              }
+            ]
+          },
+          {
+            "move" : "g4f3",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "e5c5"
+              }
+            ]
+          },
+          {
+            "move" : "g4g3",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "e5c5"
+              }
+            ]
+          }
+        ],
+        "move" : "f6e7"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Close the exit on h7.",
+      "russian" : "Закройте выход на h7."
+    },
+    "difficulty" : "medium",
+    "fen" : "7k/5Bp1/1K6/8/2QN2p1/1P6/P1P5/8 w - - 0 1",
+    "id" : "tempo-026",
+    "lesson" : {
+      "english" : "A bishop move seals h7 and leaves only a pawn move before the queen check.",
+      "russian" : "Слон закрывает h7. До шаха ферзём у соперника остаётся только ход пешкой."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "g4g3",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "c4c8"
+              }
+            ]
+          }
+        ],
+        "move" : "f7g6"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Attack the f-pawn with your queen.",
+      "russian" : "Атакуйте пешку f ферзём."
+    },
+    "difficulty" : "hard",
+    "fen" : "8/8/1n2pp2/8/3q4/5k2/5PN1/6K1 b - - 0 1",
+    "id" : "tempo-027",
+    "lesson" : {
+      "english" : "The king protects the queen on both f2 and g2.",
+      "russian" : "Король защищает ферзя и на f2, и на g2."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "g1h1",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "f2g2"
+              }
+            ]
+          },
+          {
+            "move" : "g1h2",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "f2g2"
+              }
+            ]
+          }
+        ],
+        "move" : "d4f2"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Remove the strongest defender first.",
+      "russian" : "Сначала устраните сильнейшего защитника."
+    },
+    "difficulty" : "hard",
+    "fen" : "8/8/8/5pk1/8/q7/3Q3r/6K1 b - - 0 1",
+    "id" : "tempo-028",
+    "lesson" : {
+      "english" : "Capturing the queen takes the second rank away from the king.",
+      "russian" : "Взятие ферзя лишает короля выхода на вторую горизонталь."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "g1f1",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "a3a1"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "a3c1"
+              }
+            ]
+          },
+          {
+            "move" : "g1h1",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "a3a1"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "a3c1"
+              }
+            ]
+          }
+        ],
+        "move" : "h2d2"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Take control of the seventh rank.",
+      "russian" : "Займите седьмую горизонталь."
+    },
+    "difficulty" : "medium",
+    "fen" : "2k5/4p3/4R3/8/B2R4/1K6/8/8 w - - 0 1",
+    "id" : "tempo-029",
+    "lesson" : {
+      "english" : "One rook restricts the king. The other finishes on d8.",
+      "russian" : "Одна ладья ограничивает короля. Другая ставит мат на d8."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "c8b8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d4d8"
+              }
+            ]
+          }
+        ],
+        "move" : "e6e7"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Force the knight back.",
+      "russian" : "Заставьте коня отступить."
+    },
+    "difficulty" : "medium",
+    "fen" : "6k1/2R2ppp/5nR1/8/8/7K/6P1/8 w - - 0 1",
+    "id" : "tempo-030",
+    "lesson" : {
+      "english" : "The knight can block on e8 just once. The rook takes it with mate.",
+      "russian" : "Конь закрывает короля на e8 лишь на ход. Ладья берёт его с матом."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "f6e8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "c8e8"
+              }
+            ]
+          }
+        ],
+        "move" : "c7c8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Drive the king off the first rank.",
+      "russian" : "Оттесните короля с первой горизонтали."
+    },
+    "difficulty" : "medium",
+    "fen" : "5k2/8/1R2q3/8/1P6/5r2/1R6/2K5 b - - 0 1",
+    "id" : "tempo-031",
+    "lesson" : {
+      "english" : "The queen forces the king to c2 and supports the rook on c3.",
+      "russian" : "Ферзь вынуждает короля пойти на c2 и защищает ладью на c3."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "c1c2",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "f3c3"
+              }
+            ]
+          }
+        ],
+        "move" : "e6e1"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Check from the h-file.",
+      "russian" : "Дайте шах с вертикали h."
+    },
+    "difficulty" : "medium",
+    "fen" : "1k6/ppp5/3RK2R/5N2/7b/4P3/3P1P2/8 w - - 0 1",
+    "id" : "tempo-032",
+    "lesson" : {
+      "english" : "After the bishop blocks, either rook can capture it.",
+      "russian" : "Когда слон перекроет линию, его сможет взять любая ладья."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "h4d8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d6d8"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "h8d8"
+              }
+            ]
+          }
+        ],
+        "move" : "h6h8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Take away the bishop.",
+      "russian" : "Заберите слона."
+    },
+    "difficulty" : "medium",
+    "fen" : "8/8/8/8/3kb3/8/q4BP1/7K b - - 0 1",
+    "id" : "tempo-033",
+    "lesson" : {
+      "english" : "Capturing on f2 forces the king onto h2. The bishop guards g2.",
+      "russian" : "Взятие на f2 вынуждает короля пойти на h2. Слон держит g2."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "h1h2",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "f2g2"
+              }
+            ]
+          }
+        ],
+        "move" : "a2f2"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Can the king take away a flight square?",
+      "russian" : "Как король может отнять поле отхода?"
+    },
+    "difficulty" : "hard",
+    "fen" : "8/8/3r2p1/8/7k/1P1r4/6P1/7K b - - 0 1",
+    "id" : "tempo-034",
+    "lesson" : {
+      "english" : "A king on g3 covers h2. The rook can now mate on d1.",
+      "russian" : "Король на g3 контролирует h2. Теперь ладья ставит мат на d1."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "b3b4",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d3d1"
+              }
+            ]
+          },
+          {
+            "move" : "h1g1",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d3d1"
+              }
+            ]
+          }
+        ],
+        "move" : "h4g3"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Find a rook check from a distance.",
+      "russian" : "Ищите шах ладьёй издалека."
+    },
+    "difficulty" : "medium",
+    "fen" : "6k1/2R3B1/3p2K1/8/q7/6R1/5P2/8 w - - 0 1",
+    "id" : "tempo-035",
+    "lesson" : {
+      "english" : "The black queen must block on e8, where the rook can take it.",
+      "russian" : "Чёрный ферзь вынужден встать на e8 под удар ладьи."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "a4e8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "c8e8"
+              }
+            ]
+          }
+        ],
+        "move" : "c7c8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Look for a safe way out of check.",
+      "russian" : "Найдите безопасный выход из-под шаха."
+    },
+    "difficulty" : "hard",
+    "fen" : "1k6/p4qR1/6K1/8/8/Q7/5PP1/8 w - - 0 1",
+    "id" : "tempo-036",
+    "lesson" : {
+      "english" : "Taking the queen with the rook controls the seventh rank and prepares a queen check.",
+      "russian" : "Взятие ферзя ладьёй даёт контроль над седьмой горизонталью и готовит шах ферзём."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "a7a5",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "a3f8"
+              }
+            ]
+          },
+          {
+            "move" : "a7a6",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "a3f8"
+              }
+            ]
+          },
+          {
+            "move" : "b8a8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "a3a7"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "a3f8"
+              }
+            ]
+          },
+          {
+            "move" : "b8c8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "a3f8"
+              }
+            ]
+          }
+        ],
+        "move" : "g7f7"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Force the defending rook onto the back rank.",
+      "russian" : "Вынудите ладью вернуться на последнюю горизонталь."
+    },
+    "difficulty" : "medium",
+    "fen" : "1k6/ppp2r2/8/1p6/6R1/5PPP/8/6K1 w - - 0 1",
+    "id" : "tempo-037",
+    "lesson" : {
+      "english" : "The defending rook can block on f8, but the attacking rook can capture it.",
+      "russian" : "Ладья соперника может закрыться на f8, но попадает под удар вашей ладьи."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "f7f8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "g8f8"
+              }
+            ]
+          }
+        ],
+        "move" : "g4g8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Check from the g-file.",
+      "russian" : "Дайте шах с вертикали g."
+    },
+    "difficulty" : "hard",
+    "fen" : "8/8/6q1/1p1P4/r7/2kPPP2/4K3/8 b - - 0 1",
+    "id" : "tempo-038",
+    "lesson" : {
+      "english" : "The queen drives the king onto the first rank and makes room for a rook check.",
+      "russian" : "Ферзь оттесняет короля на первую горизонталь под шах ладьи."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "e2d1",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "a4a1"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "g2d2"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "g2f1"
+              }
+            ]
+          },
+          {
+            "move" : "e2e1",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "a4a1"
+              }
+            ]
+          }
+        ],
+        "move" : "g6g2"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Look down the long diagonal.",
+      "russian" : "Посмотрите на большую диагональ."
+    },
+    "difficulty" : "medium",
+    "fen" : "8/6pk/2q3Rp/8/8/8/PPP5/1K6 b - - 0 1",
+    "id" : "tempo-039",
+    "lesson" : {
+      "english" : "A queen check from h1 forces the rook to block on g1.",
+      "russian" : "Шах ферзём с h1 вынуждает ладью закрыться на g1."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "g6g1",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "h1g1"
+              }
+            ]
+          }
+        ],
+        "move" : "c6h1"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Align the queen with the bishop.",
+      "russian" : "Поставьте ферзя на диагональ слона."
+    },
+    "difficulty" : "hard",
+    "fen" : "8/8/5b2/6k1/8/7q/P7/1K6 b - - 0 1",
+    "id" : "tempo-040",
+    "lesson" : {
+      "english" : "The queen on c3 restricts the king to b1. Only a pawn can move.",
+      "russian" : "Ферзь на c3 запирает короля на b1. Ходить может только пешка."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "a2a3",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "c3b2"
+              }
+            ]
+          },
+          {
+            "move" : "a2a4",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "c3b2"
+              }
+            ]
+          }
+        ],
+        "move" : "h3c3"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Start with a bishop check.",
+      "russian" : "Начните с шаха слоном."
+    },
+    "difficulty" : "hard",
+    "fen" : "8/8/8/1b6/7k/8/P6q/1K6 b - - 0 1",
+    "id" : "tempo-041",
+    "lesson" : {
+      "english" : "The queen can mate on e5 against Ka1 and on c2 against Kc1.",
+      "russian" : "После Ka1 ферзь ставит мат на e5, после Kc1 — на c2."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "b1a1",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "h2e5"
+              }
+            ]
+          },
+          {
+            "move" : "b1c1",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "h2c2"
+              }
+            ]
+          }
+        ],
+        "move" : "b5d3"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Bring the king closer to the corner.",
+      "russian" : "Подведите короля ближе к углу."
+    },
+    "difficulty" : "hard",
+    "fen" : "7k/8/2pR4/5K2/4P1B1/8/8/8 w - - 0 1",
+    "id" : "tempo-042",
+    "lesson" : {
+      "english" : "Once g7 and h7 are covered, the rook can mate on the last rank.",
+      "russian" : "Когда g7 и h7 под контролем, ладья ставит мат на последней горизонтали."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "c6c5",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d6d8"
+              }
+            ]
+          },
+          {
+            "move" : "h8g8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d6d8"
+              }
+            ]
+          }
+        ],
+        "move" : "f5g6"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Give a check supported by the king.",
+      "russian" : "Дайте шах при поддержке короля."
+    },
+    "difficulty" : "medium",
+    "fen" : "8/p6k/5Kpp/5pQ1/8/7n/4PP2/8 w - - 0 1",
+    "id" : "tempo-043",
+    "lesson" : {
+      "english" : "Two consecutive queen checks push the king into the corner and finish the game.",
+      "russian" : "Два шаха ферзём загоняют короля в угол и завершают партию."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "h7h8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "g6g7"
+              }
+            ]
+          }
+        ],
+        "move" : "g5g6"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Cover the second rank.",
+      "russian" : "Возьмите под контроль вторую горизонталь."
+    },
+    "difficulty" : "hard",
+    "fen" : "8/8/8/1pp5/2k1qr2/7P/8/6K1 b - - 0 1",
+    "id" : "tempo-044",
+    "lesson" : {
+      "english" : "The queen cuts off the king. The rook is free to strike on f1.",
+      "russian" : "Ферзь отрезает короля. Ладья ставит мат на f1."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "g1h1",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "f4f1"
+              }
+            ]
+          },
+          {
+            "move" : "h3h4",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "f4f1"
+              }
+            ]
+          }
+        ],
+        "move" : "e4e2"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Capture with the light-squared bishop.",
+      "russian" : "Сделайте взятие белопольным слоном."
+    },
+    "difficulty" : "hard",
+    "fen" : "6k1/5pp1/6K1/8/2BBR3/8/5P2/8 w - - 0 1",
+    "id" : "tempo-045",
+    "lesson" : {
+      "english" : "The bishop check drives the king away from g8. Both replies allow several mates.",
+      "russian" : "Шах слоном оттесняет короля с g8. На оба ответа есть несколько матов."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "g8f8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d4c5"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d4g7"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "e4e8"
+              }
+            ]
+          },
+          {
+            "move" : "g8h8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d4g7"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "e4e8"
+              },
+              {
+                "defenses" : [
+
+                ],
+                "move" : "e4h4"
+              }
+            ]
+          }
+        ],
+        "move" : "c4f7"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Drive the king toward the knight.",
+      "russian" : "Оттесните короля к коню."
+    },
+    "difficulty" : "medium",
+    "fen" : "4k3/8/8/4n3/4B3/4Pr2/3r2P1/7K b - - 0 1",
+    "id" : "tempo-046",
+    "lesson" : {
+      "english" : "The rook forces Kh2, where the knight can check from g4.",
+      "russian" : "Ладья вынуждает Kh2, и конь даёт шах с g4."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "h1h2",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "e5g4"
+              }
+            ]
+          }
+        ],
+        "move" : "d2d1"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Check from the opposite corner.",
+      "russian" : "Дайте шах из противоположного угла."
+    },
+    "difficulty" : "hard",
+    "fen" : "k7/pp1N4/8/8/2q5/2Q4p/5P2/6K1 w - - 0 1",
+    "id" : "tempo-047",
+    "lesson" : {
+      "english" : "The defending queen has two possible blocks. Both lose the queen and the game.",
+      "russian" : "У ферзя два способа закрыть короля. Оба ведут к потере ферзя и мату."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "c4c8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "h8c8"
+              }
+            ]
+          },
+          {
+            "move" : "c4g8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "h8g8"
+              }
+            ]
+          }
+        ],
+        "move" : "c3h8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Check with the rook.",
+      "russian" : "Дайте шах ладьёй."
+    },
+    "difficulty" : "medium",
+    "fen" : "2k5/1p1R4/5K2/1r6/3Q3p/8/4PP2/8 w - - 0 1",
+    "id" : "tempo-048",
+    "lesson" : {
+      "english" : "The king is forced to c7 and the rook guards d6 for the queen.",
+      "russian" : "Король вынужден идти на c7. Ладья защищает поле d6 для ферзя."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "c8c7",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "d4d6"
+              }
+            ]
+          }
+        ],
+        "move" : "d7d8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Try a diagonal move with the queen.",
+      "russian" : "Попробуйте ход ферзём по диагонали."
+    },
+    "difficulty" : "medium",
+    "fen" : "1k6/ppp2n2/3Q4/8/6P1/8/5P2/6K1 w - - 0 1",
+    "id" : "tempo-049",
+    "lesson" : {
+      "english" : "The knight must interpose on d8, where the queen can take it.",
+      "russian" : "Конь вынужден закрыться на d8, где его берёт ферзь."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "white",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "f7d8",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "f8d8"
+              }
+            ]
+          }
+        ],
+        "move" : "d6f8"
+      }
+    ]
+  },
+  {
+    "clue" : {
+      "english" : "Find a check with the queen.",
+      "russian" : "Найдите шах ферзём."
+    },
+    "difficulty" : "hard",
+    "fen" : "8/7k/8/1n3R2/2q4n/8/5P2/6K1 b - - 0 1",
+    "id" : "tempo-050",
+    "lesson" : {
+      "english" : "After Kf1 the queen can mate on d1. On the h-file, g2 is the target.",
+      "russian" : "После Kf1 ферзь ставит мат на d1. Если король ушёл на вертикаль h, цель — g2."
+    },
+    "license" : "LicenseRef-Tempo-Original",
+    "mateIn" : 2,
+    "side" : "black",
+    "source" : "Tempo original",
+    "theme" : "mateIn2",
+    "wins" : [
+      {
+        "defenses" : [
+          {
+            "move" : "g1f1",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "g4d1"
+              }
+            ]
+          },
+          {
+            "move" : "g1h1",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "g4g2"
+              }
+            ]
+          },
+          {
+            "move" : "g1h2",
+            "wins" : [
+              {
+                "defenses" : [
+
+                ],
+                "move" : "g4g2"
+              }
+            ]
+          }
+        ],
+        "move" : "c4g4"
+      }
+    ]
+  }
+]
