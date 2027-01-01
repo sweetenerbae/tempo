@@ -33,14 +33,14 @@ jobs:
           swift run --package-path Packages -c release PuzzleTool verify
       - name: Training lifecycle and recovery
         run: xcodebuild -project Tempo.xcodeproj -scheme TrainingTests -destination 'platform=macOS' test
+
+  watchOS:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
       - name: Build watch and complications
         run: xcodebuild -project Tempo.xcodeproj -scheme TempoWatch -destination 'generic/platform=watchOS Simulator' CODE_SIGNING_ALLOWED=NO build
-      - name: Build and analyze iOS
-        run: xcodebuild -project Tempo.xcodeproj -scheme Tempo -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build analyze
-      - name: UI smoke tests
-        run: |
-          id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for rt,devices in json.load(sys.stdin)["devices"].items() if "iOS-" in rt for d in devices if "iPhone" in d["name"]))')
-          xcodebuild -project Tempo.xcodeproj -scheme Tempo -destination "id=$id" -parallel-testing-enabled NO test
       - name: Watch UI smoke tests
         run: |
           id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next((d["udid"] for rt,devices in json.load(sys.stdin)["devices"].items() if "watchOS-" in rt for d in devices), ""))')
@@ -49,3 +49,15 @@ jobs:
           else
             echo "::warning::No watchOS runtime installed for watch UI automation."
           fi
+
+  iOS:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and analyze iOS
+        run: xcodebuild -project Tempo.xcodeproj -scheme Tempo -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build analyze
+      - name: Phone UI smoke tests
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for rt,devices in json.load(sys.stdin)["devices"].items() if "iOS-" in rt for d in devices if "iPhone" in d["name"]))')
+          xcodebuild -project Tempo.xcodeproj -scheme Tempo -destination "id=$id" -parallel-testing-enabled NO test
