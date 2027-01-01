@@ -31,8 +31,15 @@ struct WidgetSnapshot: Codable, Sendable {
   }
 
   static func read(at date: Date) -> Self {
-    guard let file = url, let data = try? Data(contentsOf: file),
-      let value = try? JSONDecoder().decode(Self.self, from: data)
+    decode(url.flatMap { try? Data(contentsOf: $0) }, at: date)
+  }
+
+  static func decode(_ data: Data?, at date: Date) -> Self {
+    guard let data, let value = try? JSONDecoder().decode(Self.self, from: data),
+      value.today >= 0, value.today <= value.solved, value.streak >= 0,
+      value.streak <= value.solved, (1...20).contains(value.goal),
+      value.language == "en" || value.language == "ru",
+      (0...253_402_300_799).contains(value.date.timeIntervalSince1970)
     else {
       return Self(
         streak: 0, today: 0, goal: 3, solved: 0,
