@@ -34,6 +34,9 @@ struct TempoApp: App {
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
           Task { await trainer.refresh() }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in
+          Task { await trainer.refresh() }
+        }
         .onChange(of: trainer.attempts) { trainer.updateWidget() }
         .onChange(of: trainer.goal) { trainer.updateWidget() }
         .onChange(of: trainer.language) { trainer.updateWidget() }

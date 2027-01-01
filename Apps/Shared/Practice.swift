@@ -15,6 +15,16 @@ struct Bookmark: Codable {
   var timed = false
   var selected: String?
   var wrong = false
+
+  func restoredSession(for puzzle: Puzzle) throws -> PuzzleSession {
+    guard id == puzzle.id, (0..<puzzle.mateIn).contains(path.count),
+      seconds.isFinite, seconds >= 0, (0..<Int.max).contains(mistakes),
+      (0..<Int.max).contains(hints)
+    else { throw CatalogError.invalidHistory }
+    let session = try PuzzleSession(puzzle: puzzle, history: path)
+    guard !session.solved else { throw CatalogError.invalidHistory }
+    return session
+  }
 }
 
 @MainActor @Observable
@@ -30,52 +40,64 @@ final class Practice: Identifiable {
   private(set) var expired = false
   private(set) var hinted: Square?
   var promotions: [Move] = []
+  @ObservationIgnored private let uptime: () -> TimeInterval
   @ObservationIgnored private var start: TimeInterval?
-  @ObservationIgnored private let save: (Bookmark?) -> Void
-  @ObservationIgnored private let onFinish: (Attempt) -> Void
+  @ObservationIgnored private let save: (Practice, Bookmark?) -> Void
+  @ObservationIgnored private let onFinish: (Practice, Attempt) -> Void
   var puzzle: Puzzle { session.puzzle }
   var finished: Bool { session.solved || expired }
   var moves: [Move] { legal.filter { $0.from == selection } }
 
   init(
-    _ puzzle: Puzzle, restoring: Bookmark, save: @escaping (Bookmark?) -> Void,
-    finish: @escaping (Attempt) -> Void
+    _ puzzle: Puzzle, restoring: Bookmark,
+    uptime: @escaping () -> TimeInterval = { ProcessInfo.processInfo.systemUptime },
+    save: @escaping (Practice, Bookmark?) -> Void,
+    finish: @escaping (Practice, Attempt) -> Void
   ) throws {
-    let session = try PuzzleSession(puzzle: puzzle, history: restoring.path)
+    let session = try restoring.restoredSession(for: puzzle)
+    self.uptime = uptime
     self.session = session
     self.id = restoring.run
-    self.legal = session.position.legalMoves
+    let legal = session.position.legalMoves
+    self.legal = legal
     self.bookmark = restoring
-    self.selection = restoring.selected.flatMap(Square.init)
+    if let square = restoring.selected.flatMap(Square.init),
+      legal.contains(where: { $0.from == square })
+    {
+      self.selection = square
+    }
     self.status = restoring.wrong ? "wrong" : ""
     self.save = save
     self.onFinish = finish
   }
 
   var elapsed: TimeInterval {
-    bookmark.seconds + (start.map { max(0, ProcessInfo.processInfo.systemUptime - $0) } ?? 0)
+    bookmark.seconds + (start.map { max(0, uptime() - $0) } ?? 0)
   }
-  var remaining: Int { max(0, Int(ceil(60 - elapsed))) }
+  var remaining: Int { Int(ceil(max(0, 60 - elapsed))) }
 
   func resume() {
     guard !finished, start == nil else { return }
-    start = ProcessInfo.processInfo.systemUptime
+    checkTime()
+    guard !finished else { return }
+    start = uptime()
     checkpoint()
   }
 
   func pause() {
-    guard !finished else { return }
+    checkTime()
+    guard !finished, start != nil else { return }
     checkpoint()
     start = nil
   }
 
   private func checkpoint() {
     bookmark.seconds = elapsed
-    if start != nil { start = ProcessInfo.processInfo.systemUptime }
+    if start != nil { start = uptime() }
     bookmark.selected = selection?.name
     bookmark.path = session.history
     bookmark.wrong = status == "wrong"
-    save(bookmark)
+    save(self, bookmark)
   }
 
   func tap(_ square: Square) {
@@ -97,8 +119,9 @@ final class Practice: Identifiable {
   }
 
   func hint() {
+    checkTime()
     guard !finished, let move = session.hint else { return }
-    bookmark.hints += 1
+    if bookmark.hints < Int.max { bookmark.hints += 1 }
     selection = move.from
     hinted = move.to
     status = "hint"
@@ -116,7 +139,7 @@ final class Practice: Identifiable {
     case .illegal: status = "illegal"
     case .incorrect:
       status = "wrong"
-      bookmark.mistakes += 1
+      if bookmark.mistakes < Int.max { bookmark.mistakes += 1 }
     case .correct(let reply):
       status = "reply"
       notation = reply.uci
@@ -132,8 +155,11 @@ final class Practice: Identifiable {
   }
 
   func retry() {
+    checkTime()
     guard !finished else { return }
     session.retry()
+    promotions = []
+    notation = ""
     selection = nil
     hinted = nil
     status = ""
@@ -144,19 +170,24 @@ final class Practice: Identifiable {
   func checkTime() {
     if bookmark.timed && !finished && remaining == 0 {
       expired = true
+      selection = nil
+      promotions = []
+      hinted = nil
+      notation = ""
       status = "timeout"
       finish()
     }
   }
 
   private func finish() {
-    bookmark.seconds = elapsed
+    bookmark.seconds = bookmark.timed ? min(60, elapsed) : elapsed
     start = nil
     legal = []
     onFinish(
+      self,
       Attempt(
         id: id, puzzleID: puzzle.id, theme: puzzle.theme.rawValue, seconds: bookmark.seconds,
         mistakes: bookmark.mistakes, hints: bookmark.hints, solved: session.solved))
-    save(nil)
+    save(self, nil)
   }
 }

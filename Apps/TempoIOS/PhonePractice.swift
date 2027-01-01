@@ -112,7 +112,7 @@ struct PhonePractice: View {
         }.accessibilityIdentifier("whyMate")
       } else {
         Button {
-          trainer.open(run.puzzle, timed: true)
+          trainer.repeatTimed(run)
         } label: {
           ActionLabel(title: trainer.text("retry"), symbol: "arrow.counterclockwise")
         }

@@ -48,23 +48,35 @@ final class Trainer {
   var russian: Bool { language == "ru" }
   static var testing: Bool { ProcessInfo.processInfo.arguments.contains("-uitest") }
 
-  init(preview: Bool = false) {
-    isolated = Self.testing || preview
+  init(preview: Bool = false, testDefaults: UserDefaults? = nil) {
+    isolated = Self.testing || preview || testDefaults != nil
     let suite = "studio.tempo.tactics.fixture"
-    let store = isolated ? UserDefaults(suiteName: suite) ?? .standard : .standard
-    if isolated && ProcessInfo.processInfo.arguments.contains("-reset") {
+    let store = testDefaults ?? (isolated ? UserDefaults(suiteName: suite) ?? .standard : .standard)
+    if Self.testing && ProcessInfo.processInfo.arguments.contains("-reset") {
       store.removePersistentDomain(forName: suite)
     }
     defaults = store
     log = TrainingLog(inMemory: isolated)
-    language =
-      store.string(forKey: "language")
-      ?? (isolated
-        ? "en" : (Locale.preferredLanguages.first?.hasPrefix("ru") == true ? "ru" : "en"))
-    goal = max(1, store.object(forKey: "goal") as? Int ?? 3)
-    bookmark = store.data(forKey: "resume").flatMap {
-      try? JSONDecoder().decode(Bookmark.self, from: $0)
+    let preferred =
+      !isolated && Locale.preferredLanguages.first?.hasPrefix("ru") == true ? "ru" : "en"
+    let saved = store.string(forKey: "language") ?? preferred
+    language = ["en", "ru"].contains(saved) ? saved : preferred
+    goal = min(20, max(1, store.object(forKey: "goal") as? Int ?? 3))
+  }
+
+  private func restoreBookmark() {
+    guard !demo else { return }
+    guard let data = defaults.data(forKey: "resume"),
+      let saved = try? JSONDecoder().decode(Bookmark.self, from: data),
+      let puzzle = puzzles.first(where: { $0.id == saved.id }),
+      !log.attempts.contains(where: { $0.id == saved.run }),
+      !queue.contains(where: { $0.id == saved.run }),
+      (try? saved.restoredSession(for: puzzle)) != nil
+    else {
+      save(nil)
+      return
     }
+    bookmark = saved
   }
 
   func text(_ key: String, table: String = "Localizable") -> String {
@@ -78,7 +90,10 @@ final class Trainer {
       try Task.checkCancellation()
       await log.start()
       puzzles = loaded
+      if log.isReady { restoreBookmark() }
       await flush()
+      try Task.checkCancellation()
+      clock = .now
       phase = log.isReady ? .ready : .error
       #if DEBUG
         if Self.testing && ProcessInfo.processInfo.arguments.contains("-russian") {
@@ -88,12 +103,6 @@ final class Trainer {
           pendingURL = true
         }
       #endif
-      if let run = bookmark,
-        !loaded.contains(where: { $0.id == run.id })
-          || log.attempts.contains(where: { $0.id == run.run })
-      {
-        save(nil)
-      }
       if pendingURL { openDaily() }
     } catch is CancellationError {
       return
@@ -134,13 +143,13 @@ final class Trainer {
   }
 
   var reviews: [Puzzle] {
-    let ids = AdaptiveTrainer(attempts, now: clock).reviewIDs
+    let ids = AdaptiveTrainer(attempts, now: max(clock, .now)).reviewIDs
     let lookup = Dictionary(uniqueKeysWithValues: puzzles.map { ($0.id, $0) })
     return ids.compactMap { lookup[$0] }
   }
 
   func next(in choices: [Puzzle], excluding: String? = nil) -> Puzzle? {
-    let trainer = AdaptiveTrainer(attempts, now: clock)
+    let trainer = AdaptiveTrainer(attempts, now: max(clock, .now))
     func score(_ p: Puzzle) -> Double {
       trainer.score(
         puzzleID: p.id, theme: p.theme.rawValue,
@@ -155,8 +164,8 @@ final class Trainer {
       return
     }
     pendingURL = false
-    if practice?.puzzle.id == daily.id { return }
-    open(daily)
+    if let practice, practice.puzzle.id == daily.id, !practice.finished { return }
+    open(daily, timed: bookmark?.id == daily.id && bookmark?.timed == true)
   }
 
   func resume() {
@@ -174,7 +183,13 @@ final class Trainer {
     pool = puzzles
   }
 
+  func repeatTimed(_ run: Practice) {
+    guard practice === run, run.expired else { return }
+    startSet(pool, first: run.puzzle, timed: true)
+  }
+
   func advance(after run: Practice) {
+    guard practice === run, run.finished else { return }
     let options = pool.isEmpty ? puzzles : pool
     if let puzzle = next(in: options, excluding: run.puzzle.id) {
       startSet(options, first: puzzle, timed: run.bookmark.timed)
@@ -182,6 +197,7 @@ final class Trainer {
   }
 
   func open(_ puzzle: Puzzle, timed: Bool = false) {
+    practice?.pause()
     pool = []
     let fresh = Bookmark(id: puzzle.id, timed: timed)
     var run = fresh
@@ -200,10 +216,14 @@ final class Trainer {
     func make(_ data: Bookmark) throws -> Practice {
       try Practice(
         puzzle, restoring: data,
-        save: { [weak self] value in
-          guard self?.practice?.id == data.run else { return }
+        save: { [weak self] source, value in
+          guard self?.practice === source else { return }
           self?.save(value)
-        }, finish: { [weak self] in self?.record($0) })
+        },
+        finish: { [weak self] source, event in
+          guard self?.practice === source else { return }
+          self?.record(event)
+        })
     }
     do {
       practice = try (try? make(run)) ?? make(fresh)
@@ -227,6 +247,7 @@ final class Trainer {
   }
 
   private func record(_ event: Attempt) {
+    clock = .now
     if demo {
       examples.insert(event, at: 0)
       return
@@ -238,33 +259,47 @@ final class Trainer {
   private func flush() async {
     for event in queue {
       guard queue.contains(where: { $0.id == event.id }) else { continue }
-      await log.record(event)
-      if log.attempts.contains(where: { $0.id == event.id }) {
+      if await log.record(event) {
         queue.removeAll { $0.id == event.id }
+      } else {
+        break
       }
     }
   }
 
   func clear() async {
-    save(nil)
     if demo {
+      practice = nil
+      save(nil)
       examples.removeAll()
     } else {
-      queue = []
-      await log.clear()
+      let activeID = bookmark?.run
+      let staged = Set(queue.map(\.id))
+      if await log.clear(including: staged) {
+        queue.removeAll { staged.contains($0.id) }
+        if !demo && bookmark?.run == activeID {
+          practice = nil
+          save(nil)
+        }
+      }
     }
   }
 
   func setDemo(_ value: Bool) {
+    guard value != demo else { return }
+    practice?.pause()
+    practice = nil
+    pool = []
     demo = value
     examples = []
-    bookmark =
-      value
-      ? nil
-      : defaults.data(forKey: "resume").flatMap {
-        try? JSONDecoder().decode(Bookmark.self, from: $0)
-      }
-    guard value, !puzzles.isEmpty else { return }
+    clock = .now
+    bookmark = nil
+    if !value {
+      restoreBookmark()
+      updateWidget()
+      return
+    }
+    guard !puzzles.isEmpty else { return }
     for i in 0..<90 where i < 16 || i % 7 != 0 {
       let p = puzzles[(i * 13 + 1) % puzzles.count]
       let days = i == 0 ? 0 : (i + 1) / 2
