@@ -92,20 +92,29 @@ public final class TrainingLog {
     opening = nil
   }
 
-  public func record(_ attempt: Attempt) async {
+  /// A committed deletion also resolves a retry, even though no attempt is visible.
+  @discardableResult public func record(_ attempt: Attempt) async -> Bool {
     if store == nil { await start() }
-    guard let store else { return }
+    guard let store else { return false }
     do {
       publish(try await store.merge([.run(attempt)], local: true))
-    } catch { report(error) }
+      return true
+    } catch {
+      report(error)
+      return false
+    }
   }
 
-  public func clear() async {
+  @discardableResult public func clear(including staged: Set<UUID> = []) async -> Bool {
     if store == nil { await start() }
-    guard let store else { return }
+    guard let store else { return false }
     do {
-      publish(try await store.clear())
-    } catch { report(error) }
+      publish(try await store.clear(including: staged))
+      return true
+    } catch {
+      report(error)
+      return false
+    }
   }
 
   private func publish(_ snapshot: HistorySnapshot) {

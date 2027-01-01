@@ -114,9 +114,14 @@ public actor AttemptStore {
     try snapshot(from: modelContext.fetch(FetchDescriptor<Record>()), outgoing: [])
   }
 
-  public func clear() throws -> HistorySnapshot {
+  public func clear(including staged: Set<UUID> = []) throws -> HistorySnapshot {
     let rows = try modelContext.fetch(FetchDescriptor<Record>())
     var changes = [Change]()
+    // Cover a queued attempt even when its first local write is still in flight.
+    for id in staged.subtracting(rows.map(\.id)) {
+      modelContext.insert(Record(id: id, payload: nil, pending: true))
+      changes.append(.removal(id))
+    }
     for row in rows where row.payload != nil {
       row.payload = nil
       row.pending = true

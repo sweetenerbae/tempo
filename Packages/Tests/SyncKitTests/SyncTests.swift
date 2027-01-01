@@ -74,7 +74,7 @@ private func attempt(_ number: Int = 0) -> Attempt {
   await other.start()
   let events = (0..<35).map { attempt($0) }
   await withTaskGroup(of: Void.self) { group in
-    for event in events { group.addTask { await log.record(event) } }
+    for event in events { group.addTask { _ = await log.record(event) } }
   }
   #expect(log.attempts.count == events.count)
   a.queue.removeAll()
@@ -107,4 +107,37 @@ private func attempt(_ number: Int = 0) -> Attempt {
     await log.start()
   }
   #expect(weakLog == nil)
+}
+
+@Test @MainActor func clearingWhileAWriteIsQueuedSurvivesItsLateDelivery() async throws {
+  let a = Link()
+  let b = Link()
+  let phone = TrainingLog(inMemory: true, transport: a)
+  let watch = TrainingLog(inMemory: true, transport: b)
+  await phone.start()
+  await watch.start()
+  await a.reconnect(b)
+  let staged = attempt(1)
+  let independent = attempt(2)
+  await watch.record(staged)
+  await watch.record(independent)
+  let cleared = await phone.clear(including: [staged.id])
+  #expect(cleared)
+  let committed = await phone.record(staged)
+  #expect(committed && phone.attempts.isEmpty)
+  await b.deliver(to: a, twice: true)
+  await a.deliver(to: b, twice: true)
+  await b.deliver(to: a)
+  #expect(phone.attempts == [independent])
+  #expect(watch.attempts == [independent])
+  await a.reconnect(b)
+  #expect(a.queue.isEmpty && b.queue.isEmpty)
+}
+
+@Test @MainActor func failedWriteCannotAcknowledgeAQueuedAttempt() async {
+  let log = TrainingLog(inMemory: true)
+  let invalid = Attempt(puzzleID: "", theme: "mate", seconds: 1, mistakes: 0, hints: 0)
+  let committed = await log.record(invalid)
+  #expect(!committed && log.error != nil)
+  #expect(log.attempts.isEmpty)
 }
