@@ -2,6 +2,16 @@ import XCTest
 
 @MainActor
 final class WatchUITests: XCTestCase {
+  // The board exists during scene activation, before it accepts input. Wait
+  // for the accessibility tree to publish the next state after each selection.
+  private func waitForSquare(_ square: XCUIElement, labelled text: String) {
+    let ready = expectation(
+      for: NSPredicate(format: "enabled == true AND label CONTAINS %@", text),
+      evaluatedWith: square)
+    wait(for: [ready], timeout: 15)
+    XCTAssertTrue(square.isHittable, square.debugDescription)
+  }
+
   func testPracticeOnWrist() throws {
     continueAfterFailure = false
     let app = XCUIApplication()
@@ -23,11 +33,20 @@ final class WatchUITests: XCTestCase {
     daily.tap()
     let crown = find("crownConfirm")
     capture("WatchBoard")
-    let initial = crown.value as? String
-    XCUIDevice.shared.rotateDigitalCrown(delta: 0.3)
-    XCTAssertNotEqual(initial, crown.value as? String)
-    find("square-e1").tap()
-    XCTAssertTrue(find("square-e8").label.contains("Legal move"))
+    let initial = try XCTUnwrap(crown.value as? String)
+    // A continuous cursor can wrap around to the starting square in a single spin.
+    // Use different increments and require a real, nonempty square change.
+    var cursor = initial
+    for delta in [0.12, 0.2, 0.3] where cursor == initial {
+      XCUIDevice.shared.rotateDigitalCrown(delta: delta)
+      cursor = try XCTUnwrap(crown.value as? String)
+    }
+    XCTAssertNotEqual(initial, cursor)
+    XCTAssertFalse(cursor.isEmpty)
+    let rook = find("square-e1")
+    waitForSquare(rook, labelled: "White rook")
+    rook.tap()
+    waitForSquare(find("square-e8"), labelled: "Legal move")
     capture("WatchSelected")
     find("square-e8").tap()
     find("whyMate").tap()
@@ -42,14 +61,14 @@ final class WatchUITests: XCTestCase {
     let rook = app.buttons["square-e8"]
     let destination = app.buttons["square-e1"]
     XCTAssertTrue(rook.waitForExistence(timeout: 20))
-    XCTAssertTrue(rook.label.contains("Чёрная ладья"))
+    waitForSquare(rook, labelled: "Чёрная ладья")
     XCTAssertGreaterThan(rook.frame.midY, destination.frame.midY)
     let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
     shot.name = "WatchBlack"
     shot.lifetime = .keepAlways
     add(shot)
     rook.tap()
-    XCTAssertTrue(destination.label.contains("Допустимый ход"))
+    waitForSquare(destination, labelled: "Допустимый ход")
     destination.tap()
     XCTAssertTrue(app.buttons["whyMate"].waitForExistence(timeout: 10))
   }
