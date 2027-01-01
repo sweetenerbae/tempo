@@ -80,6 +80,17 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: studio.tempo.tactics.watchkitapp.widgets
+  TrainingTests:
+    platform: macOS
+    deploymentTarget: "15.0"
+    type: bundle.unit-test
+    sources: [Tests/Training, Apps/Common, Apps/Shared/Practice.swift, Apps/Shared/Trainer.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.tempo.tactics.trainingtests
+    dependencies:
+      - package: TempoModules
+        products: [ChessCore, PuzzleKit, MateKit, ProgressKit, SyncKit]
   TempoUITests:
     platform: iOS
     type: bundle.ui-testing
@@ -101,6 +112,12 @@ targets:
     dependencies:
       - target: TempoWatch
 schemes:
+  TrainingTests:
+    build:
+      targets:
+        TrainingTests: [test]
+    test:
+      targets: [TrainingTests]
   Tempo:
     build:
       targets:

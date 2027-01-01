@@ -22,10 +22,13 @@
 		46109DD7FC1EFB12450A0BA0 /* Widgets.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DBEC1C9DF15D2F72340A2372 /* Widgets.xcstrings */; };
 		4972855E18685A9A7EF1CF41 /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86AEDC0CD7D4827E2B32EEEE /* BoardView.swift */; };
 		4C3624309BEDFA2D7F6E2FCF /* ChessCore in Frameworks */ = {isa = PBXBuildFile; productRef = C4F3125CEAA00DB1F7FB6DF5 /* ChessCore */; };
+		4D3AED38CDCBD8154BEE9223 /* ChessCore in Frameworks */ = {isa = PBXBuildFile; productRef = A05AAC72A8577D3D429C9325 /* ChessCore */; };
 		4FA1523E2943C1502B8B9FA0 /* TempoIOSWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 53106F52E7D73C62CF02579F /* TempoIOSWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		509809A648AAC7DF94B4502F /* SyncKit in Frameworks */ = {isa = PBXBuildFile; productRef = AC3E8BD64D552A57662C118B /* SyncKit */; };
+		5152BDF7F17185227CE41056 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = B887A4313BE960BA75931664 /* Shared.swift */; };
 		5785362ADC9E876B2A3863FD /* PhonePractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4902DB50385C8D991455840 /* PhonePractice.swift */; };
 		5C4BE0E0ACFA8385FA08F184 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = B887A4313BE960BA75931664 /* Shared.swift */; };
+		5F6FC60D923D6172B7DA87D3 /* MateKit in Frameworks */ = {isa = PBXBuildFile; productRef = 68BC5AD50F47C714CBE2D002 /* MateKit */; };
 		61EE0A03B3F6CEE337E98F96 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = B887A4313BE960BA75931664 /* Shared.swift */; };
 		66EB9DA120E5B35E327B860B /* WatchPractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC377E61D598E6C94BCC3BF5 /* WatchPractice.swift */; };
 		67CBA890C6DCC684506D2BA9 /* TempoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9732E2B565F7DAEC9F320C06 /* TempoUITests.swift */; };
@@ -35,7 +38,9 @@
 		792B75173242C8E01F1D4FA2 /* ProgressKit in Frameworks */ = {isa = PBXBuildFile; productRef = E67E6E8DF1FE471DDE945B06 /* ProgressKit */; };
 		860CA37328F4D2646218620F /* WhyMate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C64BC4A3AC8FA9328D5FFDA /* WhyMate.swift */; };
 		86AB60B1BC23091B9AAD651D /* Practice.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFC1391F2AD9A2802F55C308 /* Practice.swift */; };
+		91A6AEF5ABFDD204AE7C38CC /* SyncKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4419E737E36B33D9D1FBA263 /* SyncKit */; };
 		951D9AF919CC82291B49A5ED /* TempoWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = CE9FAE44451978C5D190654B /* TempoWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9A64FBC91B9E94B1F12C25BD /* PuzzleKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2F48E4953B85741DE9AB57F1 /* PuzzleKit */; };
 		9DE184ACDE70FCFA12630CEA /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E66CB9121962C26F0349D494 /* SettingsScreen.swift */; };
 		A33DB7B8696703CFF0F7B0F7 /* Trainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5508D7DB739C5437FE531B32 /* Trainer.swift */; };
 		AB06F6C52EDC680167573AEE /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = B4040F16D77227A09D1B2F72 /* DesignSystem */; };
@@ -48,12 +53,16 @@
 		B5DF18D3A8B5E93A5AC5C3B8 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C1C2E0868D3E3960283D01BA /* Localizable.xcstrings */; };
 		B7C6C00DFB1BC9D508303B47 /* ChessCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5C5EF765D315A886B63C3643 /* ChessCore */; };
 		BFEB5360E690122A9029ADCE /* WhyMate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C64BC4A3AC8FA9328D5FFDA /* WhyMate.swift */; };
+		C4B95F7DB023ED7D433631D1 /* Practice.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFC1391F2AD9A2802F55C308 /* Practice.swift */; };
 		C67FE1C0A497FA70E1F5D90C /* MateKit in Frameworks */ = {isa = PBXBuildFile; productRef = D8BB9B192E09258F5A7A96E4 /* MateKit */; };
 		C904C48660E728E77D2CA0AD /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86AEDC0CD7D4827E2B32EEEE /* BoardView.swift */; };
 		CBF72B7CE29DC8D6B96A75AF /* TempoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CED411C183F68B8FF0684B63 /* TempoApp.swift */; };
 		DDB30611088D4E97C5F7A5F0 /* SyncKit in Frameworks */ = {isa = PBXBuildFile; productRef = 456DB330BF82AFE254390F2E /* SyncKit */; };
 		E223B39160F482CA4F907D6F /* ProgressScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 496B239797422943164B42D1 /* ProgressScreen.swift */; };
+		E5ACEECBF0ADD431AD522ADA /* TrainingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66C9BAA43AB450E13E7BB051 /* TrainingTests.swift */; };
 		E701B90D0006607EBFAB8814 /* TempoWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1045574631B8B3CC10E09903 /* TempoWidgets.swift */; };
+		F04A734F59F2EA54CD7D3DA9 /* Trainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5508D7DB739C5437FE531B32 /* Trainer.swift */; };
+		FB20FD4A4AB181599AE918C3 /* ProgressKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7EC23B1C1D4AC503816FF8C1 /* ProgressKit */; };
 		FF187B19AE7ECED27FEC7A7F /* Trainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5508D7DB739C5437FE531B32 /* Trainer.swift */; };
 /* End PBXBuildFile section */
 
@@ -134,11 +143,13 @@
 /* Begin PBXFileReference section */
 		04A0C447D76990F78ABCA921 /* WatchHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchHome.swift; sourceTree = "<group>"; };
 		1045574631B8B3CC10E09903 /* TempoWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempoWidgets.swift; sourceTree = "<group>"; };
+		1AEDA9F25716E86C902C3829 /* TrainingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrainingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		201B96536E7ACDD0996AEDE5 /* TempoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TempoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2ABE0C1C9AF88051BBF77B41 /* Progress.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Progress.xcstrings; sourceTree = "<group>"; };
 		496B239797422943164B42D1 /* ProgressScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressScreen.swift; sourceTree = "<group>"; };
 		53106F52E7D73C62CF02579F /* TempoIOSWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TempoIOSWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		5508D7DB739C5437FE531B32 /* Trainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trainer.swift; sourceTree = "<group>"; };
+		66C9BAA43AB450E13E7BB051 /* TrainingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingTests.swift; sourceTree = "<group>"; };
 		7D0A318EE9661D2E035DFDDC /* WatchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchUITests.swift; sourceTree = "<group>"; };
 		86AEDC0CD7D4827E2B32EEEE /* BoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardView.swift; sourceTree = "<group>"; };
 		8CA395E5722863689BFAA605 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -177,6 +188,18 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		267F67AAF690283C7B7B3F6C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D3AED38CDCBD8154BEE9223 /* ChessCore in Frameworks */,
+				9A64FBC91B9E94B1F12C25BD /* PuzzleKit in Frameworks */,
+				5F6FC60D923D6172B7DA87D3 /* MateKit in Frameworks */,
+				FB20FD4A4AB181599AE918C3 /* ProgressKit in Frameworks */,
+				91A6AEF5ABFDD204AE7C38CC /* SyncKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		3910E3A3076A207372CB709B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -193,6 +216,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0669F291ADC6EC233C02AEE6 /* Training */ = {
+			isa = PBXGroup;
+			children = (
+				66C9BAA43AB450E13E7BB051 /* TrainingTests.swift */,
+			);
+			path = Training;
+			sourceTree = "<group>";
+		};
 		34450ECD79BE36A12A540C7E /* Widgets */ = {
 			isa = PBXGroup;
 			children = (
@@ -235,6 +266,7 @@
 				201B96536E7ACDD0996AEDE5 /* TempoUITests.xctest */,
 				CE9FAE44451978C5D190654B /* TempoWatch.app */,
 				ABF94C0DE1670B11979DDE3B /* TempoWatchWidgets.appex */,
+				1AEDA9F25716E86C902C3829 /* TrainingTests.xctest */,
 				BB5BFEC9EB2E1518F2A5ADD7 /* WatchUITests.xctest */,
 			);
 			name = Products;
@@ -291,6 +323,7 @@
 		C10EF69543941D8FC462873A /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				0669F291ADC6EC233C02AEE6 /* Training */,
 				A037CB1D6B0738C24825E33D /* Watch */,
 				9732E2B565F7DAEC9F320C06 /* TempoUITests.swift */,
 			);
@@ -311,6 +344,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		28F23CB83E05FF7CC2FA5A53 /* TrainingTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EE5A809F5BF6C27CF5EF88BD /* Build configuration list for PBXNativeTarget "TrainingTests" */;
+			buildPhases = (
+				F07A10793E4FC7D636D0093E /* Sources */,
+				267F67AAF690283C7B7B3F6C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TrainingTests;
+			packageProductDependencies = (
+				A05AAC72A8577D3D429C9325 /* ChessCore */,
+				2F48E4953B85741DE9AB57F1 /* PuzzleKit */,
+				68BC5AD50F47C714CBE2D002 /* MateKit */,
+				7EC23B1C1D4AC503816FF8C1 /* ProgressKit */,
+				4419E737E36B33D9D1FBA263 /* SyncKit */,
+			);
+			productName = TrainingTests;
+			productReference = 1AEDA9F25716E86C902C3829 /* TrainingTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		499E442277FAFD09BBB549EE /* TempoIOSWidgets */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 08DE5172D304F1902BB6A81F /* Build configuration list for PBXNativeTarget "TempoIOSWidgets" */;
@@ -478,6 +534,7 @@
 				9856BC18AE4C176CFD6790B5 /* TempoWatch */,
 				499E442277FAFD09BBB549EE /* TempoIOSWidgets */,
 				9026E2C017A46D49D34909E4 /* TempoWatchWidgets */,
+				28F23CB83E05FF7CC2FA5A53 /* TrainingTests */,
 				905B84C3A1A3AD8641726070 /* TempoUITests */,
 				78C2903E720280A25A5885E9 /* WatchUITests */,
 			);
@@ -562,6 +619,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				67CBA890C6DCC684506D2BA9 /* TempoUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F07A10793E4FC7D636D0093E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C4B95F7DB023ED7D433631D1 /* Practice.swift in Sources */,
+				5152BDF7F17185227CE41056 /* Shared.swift in Sources */,
+				F04A734F59F2EA54CD7D3DA9 /* Trainer.swift in Sources */,
+				E5ACEECBF0ADD431AD522ADA /* TrainingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -806,6 +874,38 @@
 			};
 			name = Debug;
 		};
+		899F9C453692CC6A21B84B0D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = studio.tempo.tactics.trainingtests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		9FEA2FDB04420B07BB8F37F9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = studio.tempo.tactics.trainingtests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
 		A1EE47C31EE7DDAB9D611C6D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1027,6 +1127,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		EE5A809F5BF6C27CF5EF88BD /* Build configuration list for PBXNativeTarget "TrainingTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9FEA2FDB04420B07BB8F37F9 /* Debug */,
+				899F9C453692CC6A21B84B0D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -1041,6 +1150,14 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = DesignSystem;
 		};
+		2F48E4953B85741DE9AB57F1 /* PuzzleKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PuzzleKit;
+		};
+		4419E737E36B33D9D1FBA263 /* SyncKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SyncKit;
+		};
 		456DB330BF82AFE254390F2E /* SyncKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SyncKit;
@@ -1048,6 +1165,14 @@
 		5C5EF765D315A886B63C3643 /* ChessCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ChessCore;
+		};
+		68BC5AD50F47C714CBE2D002 /* MateKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MateKit;
+		};
+		7EC23B1C1D4AC503816FF8C1 /* ProgressKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ProgressKit;
 		};
 		81C29F3C2328E36CE89826D9 /* PuzzleKit */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -1060,6 +1185,10 @@
 		9E54588AEA0FCD5E71EDF53B /* ProgressKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ProgressKit;
+		};
+		A05AAC72A8577D3D429C9325 /* ChessCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ChessCore;
 		};
 		AC3E8BD64D552A57662C118B /* SyncKit */ = {
 			isa = XCSwiftPackageProductDependency;

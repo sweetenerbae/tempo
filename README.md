@@ -145,20 +145,22 @@ The following results come from local runs. [GitHub Actions](https://github.com/
 
 | Check | Recorded result |
 | --- | --- |
-| SwiftPM Release | 38 Swift Testing cases and 3 XCTest benchmarks passed |
+| SwiftPM Release | 40 Swift Testing cases and 3 XCTest benchmarks passed |
+| [Training lifecycle](Tests/Training/TrainingTests.swift) | 7 tests passed, including 5 ways to reach the timeout boundary |
 | ChessCore line coverage | **464 / 464** executable lines in Debug |
 | Initial position, perft depths 1–5 | 20 · 400 · 8,902 · 197,281 · **4,865,609** |
 | Puzzle validation | 50 studies verified against every legal defense, byte-identical reimport |
-| Thread Sanitizer | 8 storage and synchronization tests passed |
+| Thread Sanitizer | 10 storage and synchronization tests passed |
 | XCUITest | 6 iPhone flows plus 2 watch flows on each of the 40 mm and 49 mm simulators |
 | Xcode | Both simulator builds, both widget extensions and iOS static analysis passed |
 
-On the development Mac, the median of ten Release measurements was **2.40 ms** to load and validate the catalogue and **0.96 ms** to generate legal moves across its 50 starting boards. [Performance notes](docs/PERFORMANCE.md) include variance, Instruments findings and the hardware profiling plan.
+On the development Mac, the median of ten Release measurements was **2.76 ms** to load and validate the catalogue and **0.73 ms** to generate legal moves across its 50 starting boards. [Performance notes](docs/PERFORMANCE.md) include variance, Instruments findings and the hardware profiling plan.
 
 <details>
 <summary>Reproduce the checks locally</summary>
 
 ```sh
+xcodebuild -project Tempo.xcodeproj -scheme TrainingTests -destination 'platform=macOS' test
 swift test --package-path Packages --enable-code-coverage
 python3 Scripts/check-coverage.py "$(swift build --package-path Packages --show-bin-path)/codecov"
 TEMPO_SLOW=1 TEMPO_BENCH=1 TEMPO_BENCHMARKS=1 swift test --package-path Packages -c release

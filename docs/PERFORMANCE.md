@@ -13,10 +13,10 @@ python3 Scripts/check-coverage.py "$(swift build --package-path Packages --show-
 swift test --package-path Packages --sanitize=thread --filter 'SyncKitTests|PersistenceKitTests'
 ```
 
-- **Rules.** Starting position depths 1 through 5 produced 20, 400, 8,902, 197,281 and 4,865,609. The final Release run took 1.253 s for depth five. A focused run took 1.260 s. A separate integrated run under concurrent load took 2.591 s. The three engine source files covered 464 of 464 executable lines in the debug coverage build. A focused report counted 304 of 306 regions. Coverage does not establish chess correctness by itself.
+- **Rules.** Starting position depths 1 through 5 produced 20, 400, 8,902, 197,281 and 4,865,609. The latest Release run took 1.202 s for depth five. A focused run took 1.260 s. A separate integrated run under concurrent load took 2.591 s. The three engine source files covered 464 of 464 executable lines in the debug coverage build. A focused report counted 304 of 306 regions. Coverage does not establish chess correctness by itself.
 - **Catalogue.** XCTest measures decoding, structural validation and FEN validation of all 50 studies. Another measurement generates legal moves for the 50 starting boards after setup. Neither runs a game tree search.
 - **Long history.** A synthetic fixture of 3,650 attempts over 365 days, 100 puzzles and ten themes rebuilds the summary and selector. Caching integer civil dates during aggregation instead of formatting every event reduced the focused mean from 24 ms to 15 ms in two runs of ten iterations. Relative standard deviation in the latter run was 19.3%. These observations have no regression threshold.
-- **Isolation.** All eight storage and sync tests passed with Thread Sanitizer. They cover concurrent writers, reordered messages, receipts and reconnection. A weak-reference test checks that the log is released even when a transport keeps the callback. Process-wide leakage requires a separate check.
+- **Isolation.** All ten storage and sync tests passed with Thread Sanitizer. They cover concurrent writers, reordered messages, receipts and reconnection. A weak-reference test checks that the log is released even when a transport keeps the callback. Process-wide leakage requires a separate check.
 
 ## Release benchmarks
 
@@ -24,9 +24,9 @@ Each row summarizes ten XCTest wall-clock readings from the final local run. Hig
 
 | Workload | Median | Mean | Relative standard deviation |
 | --- | ---: | ---: | ---: |
-| Decode and validate the bundled catalogue | 2.40 ms | 2.89 ms | 35.9% |
-| Generate moves for all 50 starting boards | 0.96 ms | 1.13 ms | 28.5% |
-| Recompute progress and selection for 3,650 attempts | 10.65 ms | 12.95 ms | 40.6% |
+| Decode and validate the bundled catalogue | 2.76 ms | 2.91 ms | 27.3% |
+| Generate moves for all 50 starting boards | 0.73 ms | 0.77 ms | 11.9% |
+| Recompute progress and selection for 3,650 attempts | 14.02 ms | 16.09 ms | 33.0% |
 
 Running `leaks --atExit -- "$PWD/Packages/.build/release/PuzzleTool" verify` reported zero leaked bytes during a successful catalogue verification. The tool warned about restricted access to the release process. The result is specific to the command-line validator. It provides no evidence about retained SwiftUI views or WatchConnectivity sessions.
 

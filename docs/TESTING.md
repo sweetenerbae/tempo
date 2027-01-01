@@ -5,6 +5,7 @@ Run from the checkout root on a Mac with full Xcode. Swift Testing exercises the
 ## Fast checks
 
 ```sh
+xcodebuild -project Tempo.xcodeproj -scheme TrainingTests -destination 'platform=macOS' test
 swift build --package-path Packages -Xswiftc -warnings-as-errors
 swift test --package-path Packages --enable-code-coverage
 python3 Scripts/check-coverage.py "$(swift build --package-path Packages --show-bin-path)/codecov"
@@ -53,9 +54,15 @@ python3 Scripts/export-screenshots.py "$EXPORT"
 
 ## Local build and test results
 
-Xcode 27.2 completed both simulator builds including both extensions. The iOS scheme also passed `xcodebuild analyze`. The package built with warnings treated as errors. Strict swift-format lint passed. The English and Russian catalog check covered 180 keys across five files. The host widget check passed encoding, decoding and rollover assertions.
+Xcode 27.2 completed both simulator builds including both extensions. The iOS scheme also passed `xcodebuild analyze`. The package built with warnings treated as errors. Strict swift-format lint passed. The English and Russian catalog check covered 180 keys across five files. The host widget check passed round-trip, malformed input, language, goal and rollover assertions.
 
-The Release run passed 38 Swift Testing cases including slow perft and three additional XCTest performance cases. In Debug the opt-in cases were skipped, leaving 37 Swift Testing cases and 464 of 464 executable lines covered for ChessCore. Eight storage and synchronization tests also passed with Thread Sanitizer. PuzzleTool verified all 50 studies and reimporting the source produced a byte-identical JSON file. See [measurements](PERFORMANCE.md) for timings, sampling and limitations.
+The Release run passed 40 Swift Testing cases including slow perft and three additional XCTest performance cases. In Debug the opt-in cases were skipped, leaving 39 Swift Testing cases and 464 of 464 executable lines covered for ChessCore. Ten storage and synchronization tests also passed with Thread Sanitizer. PuzzleTool verified all 50 studies and reimporting the source produced a byte-identical JSON file. See [measurements](PERFORMANCE.md) for timings, sampling and limitations.
+
+## Training lifecycle
+
+The [TrainingTests](../Tests/Training/TrainingTests.swift) scheme compiles the shared application models on macOS and exercises them without a simulator. All seven tests passed locally. A controlled uptime source advances through a ten-minute suspension, then checks the 60-second deadline during a hint, retry, move, pause and timer tick. Each path commits one failed attempt. Other tests exercise damaged bookmarks, multi-move resume, obsolete callbacks, immediate review, demo isolation, timed retry within a filter and a cold daily link.
+
+The synchronization suite also covers clearing a pending write before it reaches SwiftData, followed by a delayed duplicate and a distinct offline solve. A failed write must never acknowledge the queue entry.
 
 ## Local evidence by integration stage
 
@@ -65,7 +72,7 @@ The Release run passed 38 Swift Testing cases including slow perft and three add
 | Content | Release proof regeneration, reply tree replay, alternate solutions, incomplete and damaged input, terminal diagrams | Original offline pack with all ten themes |
 | Wrist | TempoWatch build including extension, wrist practice and explanation, Crown selection, oversized and compact watch layouts | Simulator checks and real test screenshots, physical feedback pending |
 | Phone | Daily mate, feedback for a miss, relaunch after selecting a rook, coordinates, sample progress and chart | Five flows and a separate cold-launch link test on iPhone 14 with iOS 26.2 |
-| Integration | Watch app embedded in the phone app, both WidgetKit targets, bilingual catalog inspection, offline and concurrent SwiftData tests, formatting and coverage | Local Xcode and SwiftPM runs, no hosted CI execution |
+| Integration | Watch app embedded in the phone app, both WidgetKit targets, bilingual catalog inspection, offline and concurrent SwiftData tests, formatting and coverage | Local Xcode and SwiftPM runs. [Hosted CI results](https://github.com/sweetenerbae/tempo/actions/workflows/verify.yml) are tracked per commit. |
 
 The iPhone tests used a dedicated simulator. An initial iOS 27.2 simulator launch was interrupted before the suite started. The 49 mm test was rerun on an independent simulator to avoid booting a paired iPhone simultaneously. Early screenshots caught both an overlaid dismissal control and a status clock over the board. The watch now switches the root view during practice and reserves a taller row on large screens. Both UI test suites exercise the checked-in study with production rules. The default UI fixture skips WatchConnectivity and widgets. Transport tests use injected links, SwiftData stores and real encode/decode paths.
 

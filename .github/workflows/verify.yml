@@ -31,6 +31,8 @@ jobs:
         run: |
           TEMPO_SLOW=1 swift test --package-path Packages -c release --filter SlowTests
           swift run --package-path Packages -c release PuzzleTool verify
+      - name: Training lifecycle and recovery
+        run: xcodebuild -project Tempo.xcodeproj -scheme TrainingTests -destination 'platform=macOS' test
       - name: Build watch and complications
         run: xcodebuild -project Tempo.xcodeproj -scheme TempoWatch -destination 'generic/platform=watchOS Simulator' CODE_SIGNING_ALLOWED=NO build
       - name: Build and analyze iOS
